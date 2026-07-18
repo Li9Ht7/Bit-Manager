@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>July Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/month.css">
+    <link rel="stylesheet" href="css/week.css">
+</head>
+<body data-month="7">
+
+    <div class="planner-wrapper month-wrapper">
+        
+        <div class="section-top" style="position: relative;">
+    
+    <!-- Dán nút Home vào ngay dưới thẻ mở của section-top -->
+            <a href="index.html" class="home-corner-btn" title="Về trang chủ">
+             🏠
+            </a>
+            
+            <div class="month-info-block">
+                <h1 class="main-title" style="text-align: center;">July Planner</h1>
+                <div class="info-table-container">
+                    <table class="info-table">
+                        <tr><td class="info-label">Month</td><td class="info-value">7</td></tr>
+                        <tr><td class="info-label">Year</td><td class="info-value">2026</td></tr>
+                        <tr><td class="info-label">Current Week</td><td class="info-value" id="current-week-val">1</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="weekly-chart-block">
+                <canvas id="weeklyBarChart"></canvas>
+            </div>
+
+        </div> <div class="section-bottom month-bottom-grid">
+            
+            <div class="month-stats-col">
+                <h2 class="sub-title">January Goals</h2>
+                <table class="stats-table">
+                    <tr><th>Completed</th><th>In Progress</th><th>Total</th></tr>
+                    <tr><td id="m-count-completed">0</td><td id="m-count-progress">0</td><td id="m-count-total">0</td></tr>
+                </table>
+
+                <div class="donut-chart-block mt-20">
+                    <div class="chart-container">
+                        <canvas id="monthDonutChart"></canvas>
+                        <div class="chart-center-text" id="m-donut-percentage">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="month-tasks-col">
+                
+                <div class="task-grid">
+                    <div class="vertical-badge priority-badge">Priority</div>
+                    <div style="display: flex; flex-direction: column; width: 100%;">
+                        <div class="task-items" id="jan-priority-list"></div>
+                        <div class="add-task-box">
+                            <input type="text" id="add-priority" placeholder="Thêm mục tiêu Quan trọng...">
+                            <button onclick="addMonthTask('priority')">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-grid mt-10">
+                    <div class="vertical-badge medium-badge">Medium</div>
+                    <div style="display: flex; flex-direction: column; width: 100%;">
+                        <div class="task-items" id="jan-medium-list"></div>
+                        <div class="add-task-box">
+                            <input type="text" id="add-medium" placeholder="Thêm mục tiêu Vừa...">
+                            <button onclick="addMonthTask('medium')">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-grid mt-10">
+                    <div class="vertical-badge regular-badge">Regular</div>
+                    <div style="display: flex; flex-direction: column; width: 100%;">
+                        <div class="task-items" id="jan-regular-list"></div>
+                        <div class="add-task-box">
+                            <input type="text" id="add-regular" placeholder="Thêm mục tiêu Thường...">
+                            <button onclick="addMonthTask('regular')">+</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="month-reflection-col">
+                <h2 class="sub-title" style="text-align: center; color: #333;">Reflection</h2>
+                <div class="reflection-form">
+                    <div class="ref-item">
+                        <label>Điều gì tôi đã làm tốt và muốn tiếp tục phát huy?</label>
+                        <textarea id="ref-good"></textarea>
+                    </div>
+                    <div class="ref-item">
+                        <label>Bài học quan trọng nhất tôi rút ra được là gì?</label>
+                        <textarea id="ref-lesson"></textarea>
+                    </div>
+                    <div class="ref-item">
+                        <label>Tôi biết ơn về việc ...</label>
+                        <textarea id="ref-grateful"></textarea>
+                    </div>
+                    <div class="ref-item">
+                        <label>Ba mục tiêu tôi cần tập trung trong năm tiếp theo là?</label>
+                        <textarea id="ref-focus"></textarea>
+                    </div>
+                </div>
+            </div>
+
+        </div>  
+            <div class="habit-section">
+            <div class="habit-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                <h2 class="sub-title" style="color: #333; font-size: 2.5rem; margin: 0;">🐻 Habit Tracker</h2>
+                
+                <div class="add-habit-box">
+                    <input type="text" id="new-habit-input" placeholder="Nhập thói quen mới...">
+                    <button onclick="addMonthHabit()">+ Thêm</button>
+                </div>
+            </div>
+            
+            <div class="habit-table-container">
+                <div id="habit-grid"></div>
+            </div>
+        </div>  <div id="weeks-container"></div>
+    </div>
+
+        
+
+    <script src="js/store.js"></script>
+    <script src="js/month.js"></script>
+    <script src="js/week-renderer.js"></script>
+</body>
+</html>

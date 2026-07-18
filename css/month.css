@@ -1,0 +1,248 @@
+/* js/month.css */
+
+/* Bảng thông tin góc trái trên */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #8c8c8c;
+}
+.info-table td {
+    padding: 8px 12px;
+    border: 1px solid #8c8c8c;
+    font-weight: bold;
+}
+.info-table .info-label { background-color: #f2dfd3; }
+
+/* Khu vực biểu đồ tuần */
+.weekly-chart-block {
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    flex-grow: 1; /* Cho phép biểu đồ kéo giãn lấp đầy không gian */
+}
+
+/* Khu vực trang trí */
+.decor-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.decor-image-placeholder {
+    width: 100%;
+    height: 120px;
+    background-color: #a4a99b;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+.decor-icons { font-size: 1.5rem; text-align: center; }
+
+/* Lưới chia 3 cột cho phần Rêu (Bottom) */
+.month-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.5fr; /* Tỷ lệ 3 cột: Trái (nhỏ), Giữa (vừa), Phải (vừa) */
+    gap: 20px;
+    align-items: start;
+}
+
+/* Form Reflection */
+.reflection-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border: 1px solid #4a4d46;
+    border-radius: 5px;
+}
+.ref-item label {
+    display: block;
+    font-size: 0.85rem;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.ref-item textarea {
+    width: 100%;
+    height: 60px;
+    resize: vertical;
+    border: none;
+    background: rgba(255,255,255,0.7);
+    padding: 8px;
+    border-radius: 4px;
+    outline: none;
+    font-family: inherit;
+}
+.ref-item textarea:focus { background: #fff; }
+.mt-20 { margin-top: 20px; }
+
+/* Ép buộc xếp dọc, cấm chia cột ngang */
+.month-wrapper {
+    display: flex !important;
+    flex-direction: column !important; 
+    width: 100% !important;
+    gap: 30px !important;
+}
+
+#weeks-container {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Thiết lập lại phần Top */
+.section-top {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Ép cột biểu đồ to gấp đôi cột thông tin */
+    gap: 30px;
+    background-color: #fceade; /* Màu kem */
+    padding: 30px;
+    border-bottom: 2px solid #666;
+    align-items: stretch; /* Đảm bảo 2 khối cao bằng nhau */
+}
+
+/* Căn giữa bảng thông tin */
+.info-table-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* Khung chứa biểu đồ trắng */
+.weekly-chart-block {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    width: 100%;
+    height: 280px; /* Khóa cứng chiều cao để biểu đồ không bị phình to */
+    position: relative;
+}
+ 
+.priority-badge { background-color: #ffb3b3; } /* Đỏ nhạt */
+.medium-badge { background-color: #ffe4b5; }   /* Vàng cam nhạt */
+.regular-badge { background-color: #b3d9ff; }  /* Xanh biển nhạt */
+
+.chart-container {
+    position: relative;
+    height: 180px; 
+    width: 180px; 
+    margin: 0 auto;
+}
+.chart-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* --- Ô nhập mục tiêu mới --- */
+.add-task-box {
+    display: flex;
+    padding: 6px;
+    border-top: 1px dashed #ccc;
+    background: rgba(255, 255, 255, 0.4);
+}
+.add-task-box input {
+    flex: 1;
+    border: none;
+    padding: 5px;
+    outline: none;
+    background: transparent;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: bold;
+}
+.add-task-box button {
+    background: #6b6b54;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0 12px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+.add-task-box button:hover { background: #4a4d46; }
+
+/* --- Nút xóa (Ẩn/Hiện thông minh) --- */
+.task-item-inner {
+    display: flex; 
+    align-items: center; 
+    width: 100%;
+}
+.task-item-inner span {
+    flex: 1;
+    margin-left: 10px;
+}
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #ff4d4d;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: none; /* Mặc định giấu đi */
+    padding: 0 5px;
+}
+.task-item:hover .delete-btn {
+    display: block; /* Chỉ hiện ra khi trỏ chuột vào dòng task */
+}
+
+/* --- GIAO DIỆN HABIT TRACKER --- */
+.habit-section {
+    background-color: #fceade; border: 2px solid #666; border-radius: 8px; padding: 20px;
+}
+.add-habit-box { display: flex; gap: 10px; }
+.add-habit-box input { padding: 8px; border: 1px solid #999; border-radius: 4px; outline: none; font-weight: bold; width: 250px;}
+.add-habit-box button { background: #6b6b54; color: #fff; border: none; padding: 8px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+.habit-table-container { width: 100%; overflow-x: auto; background: rgba(255, 255, 255, 0.4); border: 1px solid #cba18d; }
+
+.habit-row {
+    display: grid;
+    grid-template-columns: 200px 50px repeat(31, minmax(35px, 1fr)); /* Chia 33 cột */
+    align-items: end; border-bottom: 1px dashed #cba18d;
+}
+.habit-row:hover { background-color: rgba(255, 255, 255, 0.6); }
+
+.habit-cell { text-align: center; padding: 6px 2px; border-right: 1px dashed #cba18d; position: relative; }
+
+.habit-name-wrap { display: flex; justify-content: space-between; align-items: center; padding-left: 10px; font-weight: bold; color: #333;}
+.habit-del-btn { color: red; background: none; border: none; cursor: pointer; display: none; font-size: 1.2rem; }
+.habit-row:hover .habit-del-btn { display: block; }
+.habit-percent { font-weight: bold; color: #fff; height: 100%; display: flex; align-items: center; justify-content: center;}
+
+.mini-chart-container { height: 50px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 5px; background: rgba(0,0,0,0.03);}
+.mini-chart-bar { width: 60%; background-color: #d1a88f; transition: height 0.3s ease; }
+.day-number { font-weight: bold; color: #555; font-size: 0.8rem; }
+
+/* CSS cho Nút Home ghim góc */
+.home-corner-btn {
+    position: absolute; /* Lệnh trôi tự do */
+    top: 20px; /* Cách mép trên 20px */
+    left: 20px; /* Cách mép trái 20px */
+    
+    /* Làm đẹp giao diện */
+    background: rgba(0, 0, 0, 0.05); /* Màu nền trong suốt nhẹ nhàng chìm vào nền kem */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px; /* Bo góc tròn */
+    padding: 8px 12px;
+    font-size: 1.5rem; /* Tăng kích thước icon */
+    text-decoration: none; /* Bỏ gạch chân */
+    color: #333;
+    transition: all 0.3s ease; /* Chuyển động mượt */
+    z-index: 10; /* Đảm bảo nút luôn nằm trên cùng không bị che */
+}
+
+/* Hiệu ứng khi di chuột qua */
+.home-corner-btn:hover {
+    background: rgba(0, 0, 0, 0.15); /* Nền đậm lên một chút */
+    transform: scale(1.1); /* Phóng to nhẹ lên 10% */
+    cursor: pointer;
+}

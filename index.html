@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Planner - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- KHUNG WRAPPER ÔM TRỌN TOÀN BỘ TRANG -->
+    <div class="planner-wrapper">
+        
+        <!-- ================= PHẦN 1: KEM (TOP) ================= -->
+        <div class="section-top">
+            <div class="top-left-block">
+                <h1 class="main-title">2026 Planner</h1>
+                
+                <div class="info-card-group">
+                    <div class="info-row">
+                        <span class="info-label">Year</span>
+                        <span class="info-value">2026</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Current Month</span>
+                        <span class="info-value" id="current-month-val">1</span>
+                    </div>
+                </div>
+
+                <p class="quote-text">
+                    "4 điều bạn sẽ không bao giờ hối tiếc: Sống kín đáo - Sống kỷ luật - Chăm lo chuyện của mình - Yêu thương bản thân"
+                </p>
+            </div>
+
+            <div class="top-right-block">
+                <canvas id="quarterBarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- ================= PHẦN 2: XANH RÊU (GOALS) ================= -->
+        <div class="section-bottom" style="grid-template-columns: 1fr 1.5fr 1fr;">
+            
+            <!-- CỘT 1 -->
+            <div class="yearly-stats-col" style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                <div class="stats-counter-block" style="width: 100%;">
+                    <h2 class="sub-title">2026 Goals</h2>
+                    <table class="stats-table">
+                        <tr>
+                            <th>Completed</th>
+                            <th>In Progress</th>
+                            <th>Total</th>
+                        </tr>
+                        <tr>
+                            <td id="y-comp">0</td>
+                            <td id="y-prog">0</td>
+                            <td id="y-tot">0</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="donut-chart-block">
+                    <div class="chart-container">
+                        <canvas id="yearlyDonutChart"></canvas>
+                        <div class="chart-center-text" id="y-pct">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT 2 -->
+            <div class="yearly-tasks-block" id="yearly-goals-container">
+            </div>
+
+            <!-- CỘT 3 -->
+            <!-- CỘT 3: BẢNG REFLECTION -->
+            <div class="yearly-reflection-block" style="background: rgba(255,255,255,0.15); padding: 15px; border-radius: 8px; border: 1.5px solid #4a4d46; display: flex; flex-direction: column; gap: 10px;">
+                <h3 style="text-align: center; color: #fff; margin-top: 0; margin-bottom: 5px;">Reflection</h3>
+                
+                <textarea id="y-ref-good" class="week-reflection-textarea" placeholder="Điều gì tôi đã làm tốt và muốn tiếp tục phát huy?" oninput="saveYearlyRef('good')" style="width: 100%; height: 60px; resize: none; font-family: inherit; padding: 8px;"></textarea>
+                
+                <textarea id="y-ref-lesson" class="week-reflection-textarea" placeholder="Bài học quan trọng nhất tôi rút ra được là gì?" oninput="saveYearlyRef('lesson')" style="width: 100%; height: 60px; resize: none; font-family: inherit; padding: 8px;"></textarea>
+                
+                <textarea id="y-ref-grateful" class="week-reflection-textarea" placeholder="Tôi biết ơn về việc..." oninput="saveYearlyRef('grateful')" style="width: 100%; height: 60px; resize: none; font-family: inherit; padding: 8px;"></textarea>
+                
+                <textarea id="y-ref-focus" class="week-reflection-textarea" placeholder="Ba mục tiêu tôi cần tập trung trong năm tiếp theo là?" oninput="saveYearlyRef('focus')" style="width: 100%; height: 60px; resize: none; font-family: inherit; padding: 8px;"></textarea>
+            </div>
+
+        </div> 
+        <!-- ================= PHẦN 2.5: BIỂU ĐỒ XU HƯỚNG 12 THÁNG ================= -->
+        <div class="yearly-trend-section" id="trend-section-bg" style="background-color: #fceade; padding: 20px 30px; border-bottom: 2px solid #666; position: relative; transition: background-color 0.3s ease;">
+            
+            <!-- Nút bấm chuyển đổi -->
+            <button onclick="toggleTrendChart()" style="position: absolute; top: 15px; right: 30px; padding: 8px 15px; background: #4a4d46; color: white; border: none; border-radius: 6px; cursor: pointer; font-family: inherit; font-weight: bold; font-size: 0.9rem; z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                🔄 Đổi kiểu biểu đồ
+            </button>
+            
+            <!-- Khung vẽ biểu đồ -->
+            <div style="height: 280px; width: 100%; margin-top: 20px;">
+                <canvas id="yearlyTrendChart"></canvas>
+            </div>
+            
+        </div>
+        <!-- KẾT THÚC PHẦN 2.5 -->
+
+
+        <!-- ================= PHẦN 3: LƯỚI QUÝ XẾP DỌC ================= -->
+        <!-- JS sẽ tự động bơm cấu trúc chi tiết của 4 Quý vào cái hộp trống này -->
+        <div id="dynamic-quarters-container" class="dashboard-quarters-grid"></div>
+
+    </div> <!-- KẾT THÚC KHUNG WRAPPER -->
+
+    <script src="js/store.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

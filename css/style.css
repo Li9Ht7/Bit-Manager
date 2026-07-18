@@ -1,0 +1,265 @@
+/* Khởi tạo cấu hình hệ thống */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #fcf6f0;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.planner-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    border: 2px solid #666;
+    background-color: #fff;
+}
+
+/* --- PHÂN VÙNG TRÊN (Màu kem nhạt) --- */
+.section-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    background-color: #fbeade;
+    border-bottom: 2px solid #666;
+    padding: 30px;
+    gap: 20px;
+}
+.main-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #3d3d3d;
+    margin-bottom: 20px;
+}
+.info-card-group {
+    display: inline-block;
+    border: 1.5px solid #8c8c8c;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    margin-bottom: 20px;
+}
+.info-row {
+    display: grid;
+    grid-template-columns: 140px 100px;
+    border-bottom: 1px solid #8c8c8c;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label {
+    background-color: #f2dfd3;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    border-right: 1px solid #8c8c8c;
+}
+.info-value {
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+.quote-text {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    max-width: 500px;
+}
+.top-right-block {
+    background: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    max-height: 260px;
+}
+
+/* --- PHÂN VÙNG DƯỚI (Màu xanh rêu) --- */
+.section-bottom {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1.5fr;
+    background-color: #a4a99b;
+    padding: 30px;
+    gap: 25px;
+    min-height: 350px;
+}
+
+/* Bảng số liệu */
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1.5px solid #4a4d46;
+    text-align: center;
+}
+.stats-table th, .stats-table td {
+    border: 1px solid #4a4d46;
+    padding: 12px;
+    font-weight: bold;
+}
+.stats-table th { background-color: rgba(0, 0, 0, 0.05); }
+.stats-table td { font-size: 1.5rem; color: #fff; }
+
+/* Vùng chứa Donut Chart */
+.donut-chart-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.chart-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+.chart-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Khối danh sách công việc dạng bảng tính */
+.task-grid {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    border: 1px solid #4a4d46;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.vertical-badge {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    padding: 10px 5px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #333;
+}
+.priority-badge { background-color: #ffb3b3; }
+.regular-badge { background-color: #b3d9ff; }
+
+.task-items {
+    display: flex;
+    flex-direction: column;
+}
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px dashed #ccc;
+}
+.task-item:last-child { border-bottom: none; }
+.task-item input { margin-right: 10px; transform: scale(1.2); }
+.task-item.completed span { text-decoration: line-through; opacity: 0.5; }
+
+.mt-10 { margin-top: 10px; }
+.sub-title { color: #fff; margin-bottom: 10px; font-size: 1.6rem; }
+
+/* --- PHÂN VÙNG QUÝ (Q1, Q2...) --- */
+.section-quarter {
+    margin-top: 20px;
+    border: 2px solid #666;
+    background-color: #fceade; /* Màu kem nhạt của Q1 */
+}
+
+.quarter-main-title {
+    text-align: center;
+    font-size: 3rem;
+    color: #4a4a4a;
+    padding: 15px 0;
+    border-bottom: 2px solid #666;
+    background-color: #d1a88f; /* Màu nâu đất nền chữ Q1 */
+}
+
+/* Lưới chia 3 cột bằng CSS Grid */
+.months-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* 3 phần bằng nhau */
+}
+
+.month-column {
+    border-right: 2px solid #666;
+    display: flex;
+    flex-direction: column;
+}
+.month-column:last-child {
+    border-right: none;
+}
+
+/* Biến chữ thành nút bấm đẹp mắt */
+.month-link {
+    display: block;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none; /* Xóa gạch chân mặc định của link */
+    padding: 15px;
+    border-bottom: 2px dashed #666;
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng khi di chuột (Hover) vào chữ Tháng 1 */
+.month-link:hover {
+    background-color: #e5cdb4;
+    cursor: pointer;
+    transform: scale(1.02); /* Phóng to nhẹ một chút */
+}
+
+/* CSS tạm thời cho các cột biểu đồ mô phỏng */
+.month-content-mockup {
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+}
+.mockup-bar {
+    width: 60px;
+    background-color: #cba18d;
+    margin-bottom: 10px;
+}
+.month-content-mockup p { font-weight: bold; font-size: 1.2rem;}
+
+/* Khối Reflection */
+.reflection-q1 {
+    border-top: 2px solid #666;
+    background-color: #cba18d;
+    padding: 10px;
+    text-align: center;
+}
+.reflection-title { color: #333; font-size: 1.5rem; }
+
+/* Khung chứa 4 Quý trên Dashboard */
+/* Chuyển sang xếp dọc 1 cột thay vì 2 cột */
+.dashboard-quarters-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Khoảng cách giữa các Quý */
+    margin-top: 40px;
+    width: 100%;
+    clear: both;
+}
+
+/* Giao diện chung của 1 Thẻ Quý */
+.quarter-card {
+    border: 2px solid #666;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cài đặt màu nền xen kẽ theo thiết kế */
+.quarter-card.q1, .quarter-card.q3 { 
+    background-color: #fceade; /* Tone nâu kem */
+}
+.quarter-card.q2, .quarter-card.q4 { 
+    background-color: #a4b09b; /* Tone xanh rêu */
+}

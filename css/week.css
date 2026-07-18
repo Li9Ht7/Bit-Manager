@@ -1,0 +1,162 @@
+/* Tổng thể khối của 1 Tuần */
+.week-block {
+    margin-top: 30px;
+    border: 2px solid #666;
+    background-color: #fceade; /* Tone màu kem giống tháng */
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* ================= PHẦN TOP: TỔNG QUAN TUẦN ================= */
+.week-top-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr 1.5fr; /* 4 Cột: Tên/Stats - Biểu đồ - Tasks - Reflection */
+    gap: 15px;
+    padding: 15px;
+    background-color: #fdf5e6;
+    border-bottom: 2px solid #666;
+    align-items: center;
+}
+
+.week-title-box h2 {
+    font-size: 2.5rem;
+    color: #4a4a4a;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Biểu đồ tròn mini của tuần */
+.week-chart-container {
+    position: relative;
+    height: 120px;
+    width: 120px;
+    margin: 0 auto;
+}
+.week-chart-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* ================= PHẦN BOTTOM: LƯỚI 7 NGÀY ================= */
+.daily-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 Cột bằng nhau */
+}
+
+.day-column {
+    border-right: 1px dashed #999;
+    display: flex;
+    flex-direction: column;
+}
+.day-column:last-child { border-right: none; }
+
+.day-title {
+    text-align: center;
+    padding: 8px;
+    font-weight: bold;
+    border-bottom: 1px dashed #999;
+    background-color: #ffdab9; /* Màu cam đào */
+    font-size: 0.9rem;
+}
+
+/* Biểu đồ cột mini của từng ngày */
+.day-chart-mockup {
+    height: 80px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 10px;
+}
+.day-bar {
+    width: 45px;
+    background-color: #f4a460;
+}
+.day-percent-text {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Khối task list mini trong từng ngày */
+.day-task-area {
+    padding: 5px;
+    flex-grow: 1; /* Đẩy Note xuống dưới cùng */
+}
+.day-task-area .vertical-badge {
+    padding: 5px 2px;
+    font-size: 0.7rem; /* Chữ nhỏ lại cho vừa cột ngày */
+}
+.day-task-area .task-item {
+    font-size: 0.8rem;
+    padding: 4px;
+}
+
+/* Khối Note ở dưới cùng của ngày */
+.day-note {
+    padding: 5px;
+    background-color: #eee8aa;
+    border-top: 1px dashed #999;
+}
+.day-note textarea {
+    width: 100%;
+    height: 50px;
+    resize: none;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.8rem;
+}
+
+/* Trang trí cho phần Reflection của Tuần */
+.week-reflection-col {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 10px;
+    border-radius: 5px;
+    height: 100%;
+    max-height: 180px;
+    overflow-y: auto; /* Cho phép cuộn lên xuống nếu viết quá dài */
+}
+.week-reflection-textarea {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    resize: vertical;
+}
+.week-reflection-textarea:focus { outline: 1px solid #cba18d; background: #fff; }
+
+/* --- TỐI ƯU KHÔNG GIAN CHO MỤC TIÊU NGÀY --- */
+.day-task-area .add-task-box {
+    padding: 2px;
+    margin-top: 5px;
+    background: rgba(255, 255, 255, 0.5);
+}
+.day-task-area .add-task-box input {
+    font-size: 0.7rem;
+    padding: 2px 4px;
+    width: 100%; /* Ép input chiếm hết chỗ trống */
+}
+.day-task-area .add-task-box button {
+    font-size: 0.8rem;
+    padding: 2px 5px;
+    margin-left: 2px;
+}
+.day-task-area .task-item {
+    font-size: 0.75rem;
+    padding: 2px;
+}
+.day-task-area .task-item-inner span {
+    line-height: 1.2;
+}
+/* Hiệu ứng mượt mà cho cột % */
+.day-bar {
+    transition: height 0.4s ease-out;
+}
